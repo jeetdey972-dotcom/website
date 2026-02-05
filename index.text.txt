@@ -1,0 +1,7 @@
+project/
+├── index.html
+├── style.css
+├── script.js
+├── server.js (Node.js backend)
+├── package.json
+└── README.md

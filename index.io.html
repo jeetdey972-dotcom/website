@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaGrow AI | Instagram Growth Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <h1>InstaGrow<span class="ai-text">AI</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <button class="btn-premium">Premium</button>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Boost Your Instagram Reach By <span class="gradient-text">500%</span> Using AI</h1>
+                <p>Paste your Instagram post link and get instant optimization strategies, viral hashtags, and growth automation.</p>
+                
+                <!-- Main Input -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <i class="fas fa-link"></i>
+                        <input type="text" id="instagramUrl" placeholder="Paste Instagram Post/Reel Link Here...">
+                        <button id="analyzeBtn" class="btn-primary">
+                            <i class="fas fa-magic"></i> Analyze & Optimize
+                        </button>
+                    </div>
+                    <p class="input-hint">Works with: Posts, Reels, Carousels, IGTV</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-rocket"></i>
+                        <h3>+500%</h3>
+                        <p>Average Reach Boost</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>10K+</h3>
+                        <p>Users Optimized</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI-Powered</h3>
+                        <p>Smart Analysis</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">AI Analysis Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div class="dashboard-column">
+                    <!-- Post Analysis Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Post Analysis</h3>
+                            <span class="status-badge" id="postStatus">Waiting for URL...</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Post Type:</span>
+                                    <span class="metric-value" id="postType">-</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Estimated Reach:</span>
+                                    <span class="metric-value" id="estimatedReach">-</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Engagement Score:</span>
+                                    <span class="metric-value" id="engagementScore">-</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Optimal Post Time:</span>
+                                    <span class="metric-value" id="optimalTime">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hashtag Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-hashtag"></i> Optimized Hashtags</h3>
+                            <button class="btn-copy" onclick="copyHashtags()">
+                                <i class="fas fa-copy"></i> Copy All
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="hashtag-container" id="hashtagContainer">
+                                <p class="placeholder">Hashtags will appear here after analysis</p>
+                            </div>
+                            <div class="hashtag-tips">
+                                <p><i class="fas fa-lightbulb"></i> Use 5-10 relevant hashtags for maximum reach</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="dashboard-column">
+                    <!-- Caption Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-comment-alt"></i> Viral Caption Suggestions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="caption-options">
+                                <div class="caption-option active" onclick="selectCaption(0)">
+                                    Engaging
+                                </div>
+                                <div class="caption-option" onclick="selectCaption(1)">
+                                    Question
+                                </div>
+                                <div class="caption-option" onclick="selectCaption(2)">
+                                    Storytelling
+                                </div>
+                            </div>
+                            <textarea class="caption-box" id="captionBox" placeholder="AI-generated caption will appear here..."></textarea>
+                            <button class="btn-copy" onclick="copyCaption()">
+                                <i class="fas fa-copy"></i> Copy Caption
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Share Text Generator -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-share-alt"></i> Auto Share Text</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="platform-buttons">
+                                <button class="platform-btn" onclick="generateShareText('facebook')">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </button>
+                                <button class="platform-btn" onclick="generateShareText('whatsapp')">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </button>
+                                <button class="platform-btn" onclick="generateShareText('telegram')">
+                                    <i class="fab fa-telegram"></i> Telegram
+                                </button>
+                            </div>
+                            <textarea class="share-box" id="shareBox" placeholder="Share text will be generated here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Strategy -->
+            <div class="strategy-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-chess-queen"></i> One-Click Growth Strategy Plan</h3>
+                    <button class="btn-primary" onclick="generateStrategy()">
+                        <i class="fas fa-bolt"></i> Generate Strategy
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="strategy-steps" id="strategySteps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Post at Optimal Time</h4>
+                                <p>Schedule your post for maximum visibility based on your audience activity</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Use Suggested Hashtags</h4>
+                                <p>Mix trending and niche hashtags to reach both broad and targeted audiences</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="tools" class="ai-tools">
+        <div class="container">
+            <h2 class="section-title">Advanced AI Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card" onclick="openTool('viral')">
+                    <div class="tool-icon">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <h3>Viral Content Generator</h3>
+                    <p>AI-powered content ideas that are likely to go viral</p>
+                    <button class="tool-btn">Generate Ideas</button>
+                </div>
+                
+                <div class="tool-card" onclick="openTool('hook')">
+                    <div class="tool-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Reel Hook Generator</h3>
+                    <p>Create attention-grabbing hooks for Instagram Reels</p>
+                    <button class="tool-btn">Get Hooks</button>
+                </div>
+                
+                <div class="tool-card" onclick="openTool('competitor')">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Competitor Analysis</h3>
+                    <p>Analyze competitor posts for performance insights</p>
+                    <button class="tool-btn">Analyze</button>
+                </div>
+                
+                <div class="tool-card" onclick="openTool('automation')">
+                    <div class="tool-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Smart Automation</h3>
+                    <p>Automated engagement and growth strategies</p>
+                    <button class="tool-btn">Start Bot</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>InstaGrow AI</h3>
+                    <p>AI-powered Instagram growth optimization platform</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <p>This tool complies with Instagram's Terms of Service. Use responsibly.</p>
+                    <p class="disclaimer">Results may vary. This is a demonstration tool.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 InstaGrow AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="viralModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('viralModal')">&times;</span>
+            <h3><i class="fas fa-virus"></i> Viral Content Ideas</h3>
+            <div class="modal-body">
+                <div class="viral-ideas" id="viralIdeas">
+                    <!-- Generated content will appear here -->
+                </div>
+                <button class="btn-primary" onclick="generateViralIdeas()">
+                    <i class="fas fa-sync-alt"></i> Generate More Ideas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
